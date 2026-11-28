@@ -1,5 +1,6 @@
 
 import javax.swing.*;
+import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -32,7 +33,28 @@ public class InterfazCalculadora {
     private JPanel pnlBotones;
 
 
+    //Colores
+    private static final Color NARANJA = new Color(255, 149, 0);
+    private static final Color BLANCO = new Color(255, 255, 255);
+    private static final Color NEGRO = new Color(0, 0, 0);
+    private static final Color GRIS_OSCURO = new Color(51, 51, 51);
+    private static final Color GRIS_CLARO = new Color(165, 165, 165);
+    private static final Color FONDO_CLARO = new Color(242, 242, 247);
+    private static final Color GRIS_MODO_CLARO = new Color(209, 209, 214);
+
+    // Las dos letras de la pantalla: la grande ya viene del formulario,
+    // la pequeña la uso cuando el número es muy largo para que no se corte.
+    private static final Font FUENTE_PANTALLA = new Font("SansSerif", Font.PLAIN, 52);
+    private static final Font FUENTE_PANTALLA_PEQUENA = new Font("SansSerif", Font.PLAIN, 32);
+
+
     //Atributos
+
+
+
+
+
+
 
 
     //Constructor
