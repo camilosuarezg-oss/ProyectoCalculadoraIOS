@@ -1,7 +1,11 @@
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 
 
@@ -22,7 +26,7 @@ public class InterfazCalculadora {
     private JButton btn3;
     private JButton btnSigno;
     private JButton btnIgual;
-    private JButton btnComa;
+    private JButton btnPunto;
     private JButton btn0;
     private JButton btn7;
     private JButton btn8;
@@ -50,15 +54,191 @@ public class InterfazCalculadora {
 
 
     //Atributos
+    private CalculadoraControlador controlador;
 
+    // Me dice en que modo esta la ventana. empieza en oscuro
+    private boolean modoOscuro;
 
-
-
-
-
+    //cambio de color de botones por agrupacion de color
+    private ArrayList<JButton> botonesNumero;
+    private ArrayList<JButton> botonesFuncion;
+    private ArrayList<JButton> botonesOperacion;
 
 
     //Constructor
+    public VentanaCalculadora() {
+        controlador = new CalculadoraControlador();
+        modoOscuro = true;
+        botonesNumero = new ArrayList<JButton>();
+        botonesFuncion = new ArrayList<JButton>();
+        botonesOperacion = new ArrayList<JButton>();
+
+        //Funciones (gris, claro)
+        concectarBoton(btnAC, botonesFuncion);
+        conectarBoton(btnSigno, botonesFuncion);
+        conectarBoton(btnPorcentaje, botonesFuncion);
+
+        //Operaciones (naranja)
+        conectarBoton(btnDividir, botonesOperacion);
+        conectarBoton(btnMultiplicar, botonesOperacion);
+        conectarBoton(btnRestar, botonesOperacion);
+        conectarBoton(btnSumar, botonesOperacion);
+        conectarBoton(btnIgual, botonesOperacion);
+
+        //Numeros y punto (gris oscuro)
+        conectarBoton(btn0, botonesNumero);
+        conectarBoton(btn1, botonesNumero);
+        conectarBoton(btn2, botonesNumero);
+        conectarBoton(btn3, botonesNumero);
+        conectarBoton(btn4, botonesNumero);
+        conectarBoton(btn5, botonesNumero);
+        conectarBoton(btn6, botonesNumero);
+        conectarBoton(btn7, botonesNumero);
+        conectarBoton(btn8, botonesNumero);
+        conectarBoton(btn9, botonesNumero);
+        conectarBoton(btnPunto, botonesNumero);
+
+        //histotial con color de numeros pero con evento individual
+        botonesNumero.add(btnHistorial);
+        btnHistorial.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mostrarHistorial();
+            }
+        });
+        btnModo.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cambiarModo();
+            }
+        });
+
+        aplicarTema();
+        actualizarPantalla();
+    }
+
+    public JPanel getPnlPrincipal() {
+        return pnlPrincipal;
+    }
+
+
+    private void conectarBoton(JButton boton, ArrayList<JButton> grupo) {
+        final String texto = boton.getText();
+        boton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                presionarBoton(texto);
+            }
+        });
+        grupo.add(boton);
+    }
+
+
+    private void presionarBoton(String texto) {
+        try {
+            if ("0123456789".contains(texto)) {
+                controlador.agregarDigito(texto);
+            } else if (texto.equals(".")) {
+                controlador.agregarPunto();
+            } else if (texto.equals("AC")) {
+                controlador.limpiar();
+            } else if (texto.equals("+/-")) {
+                controlador.cambiarSigno();
+            } else if (texto.equals("%")) {
+                controlador.calcularPorcentaje();
+            } else if (texto.equals("=")) {
+                controlador.calcularResultado();
+            } else {
+                controlador.elegirOperacion(texto)
+            }
+            actualizarPantalla();
+
+        } catch (ArithmeticException e) {
+            controlador.mostrarError();
+            actualizarPantalla();
+            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "Error matematico", JOptionPane.ERROR_MESSAGE);\
+
+        } catch (NumberFormatException e) {
+            controlador.mostrarError();
+            actualizarPantalla();
+            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "la pantalla no tiene un numero valido. Presiona AC para Empezar de nuevo", "Error de formato", JOptionPane.WARNING_MESSAGE);
+
+        } catch (IOException e) {
+            actualizarPantalla();
+            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "La operacion no se hizo,pero no se pudo guardar el historial", "Error al guardar", JOptionPane.ERROR_MESSAGE);
+
+        }
+    }
+
+    private void mostrarHistorial() {
+        ArrayList<String> lista = controlador.getHistorial();
+        actualizarFecha();
+        if (lista.isEmpty()) {
+            JOptionPane.showMessageDialog("Todavia no hay operaciones en el historial.", "Historial", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        int inicio = Math.max(0, lista.size() - 20);
+        String texto = "Ultimas operaciones (" + lista.size() + " en total):\n\n";
+        for (
+                int i = inicio; i < lista.size(); i++) {
+            texto = texto + lista.get(i) + "\n\";
+        }
+        JOptionPane.showMessageDialog(pnlPrincipal, texto, "Historial", JOptionPane.INFORMATION_MESSAGE);
+
+    }
+
+    private void cambiarModo () {
+        modoOscuro = !modoOscuro;
+        aplicarTema();
+        actualizarfecha();
+    }
+
+    private void aplicarTema(){
+        Color fondo;
+        Color texto;
+        Color fondoNumero;
+        Color textoNumero;
+        Color fondoFuncion;
+
+        if (modoOscuro){
+            fondo = NEGRO;
+            texto = BLANCO;
+            fondoNumero = GRIS_OSCURO;
+            textoNumero = BLANCO;
+            fondoFuncion = GRIS_CLARO;
+            btnModo.setText("Modo claro");
+        }else {
+            fondo = FONDO_CLARO;
+            texto = NEGRO;
+            fondoNumero = BLANCO;
+            textoNumero = =NEGRO;
+            fondoFuncion = GRIS_MODO_CLARO;
+            btnModo.setText("Modo oscuro");
+        }
+
+        pnlPrincipal.setBackground(fondo);
+        pnlBarra.setBackground(fondo);
+        pnlBotones.setBackground(fondo);
+        lblFecha.setForeground(texto);
+        lblPantalla.setForeground(texto);
+        for(int i = 0; i< botonesNumero.size(); i++){
+
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public InterfazCalculadora(){
         Date fecha=new Date();
