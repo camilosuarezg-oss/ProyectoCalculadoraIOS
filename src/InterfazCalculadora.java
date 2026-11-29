@@ -31,6 +31,7 @@ public class InterfazCalculadora {
     private JLabel lblFecha;
     private JLabel lblPantalla;
     private JPanel pnlBotones;
+    private JButton btnHistorial;
 
 
     //Colores
