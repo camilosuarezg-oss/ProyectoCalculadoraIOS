@@ -21,7 +21,7 @@
         </properties>
         <border type="none"/>
         <children>
-          <component id="dad9e" class="javax.swing.JButton" binding="btnLimpiar">
+          <component id="dad9e" class="javax.swing.JButton" binding="btnAC">
             <constraints>
               <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -66,7 +66,7 @@
               <text value="9"/>
             </properties>
           </component>
-          <component id="8b782" class="javax.swing.JButton" binding="btnMultiplicacion">
+          <component id="8b782" class="javax.swing.JButton" binding="btnMultiplicar">
             <constraints>
               <grid row="1" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -141,7 +141,7 @@
               <text value="6"/>
             </properties>
           </component>
-          <component id="e137f" class="javax.swing.JButton" binding="btnMenos">
+          <component id="e137f" class="javax.swing.JButton" binding="btnRestar">
             <constraints>
               <grid row="2" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -154,21 +154,6 @@
               <font name="SansSerif" size="24"/>
               <foreground color="-1"/>
               <text value="-"/>
-            </properties>
-          </component>
-          <component id="3354f" class="javax.swing.JButton" binding="btn1">
-            <constraints>
-              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-            </constraints>
-            <properties>
-              <background color="-13421773"/>
-              <borderPainted value="false"/>
-              <contentAreaFilled value="true"/>
-              <defaultCapable value="true"/>
-              <enabled value="true"/>
-              <font name="SansSerif" size="24"/>
-              <foreground color="-1"/>
-              <text value="1"/>
             </properties>
           </component>
           <component id="2b8a6" class="javax.swing.JButton" binding="btn3">
@@ -186,7 +171,7 @@
               <text value="3"/>
             </properties>
           </component>
-          <component id="b5375" class="javax.swing.JButton" binding="btnSuma">
+          <component id="b5375" class="javax.swing.JButton" binding="btnSumar">
             <constraints>
               <grid row="3" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -292,7 +277,7 @@
               <text value="8"/>
             </properties>
           </component>
-          <component id="a99dc" class="javax.swing.JButton" binding="btnDivision">
+          <component id="a99dc" class="javax.swing.JButton" binding="btnDividir">
             <constraints>
               <grid row="0" column="3" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
             </constraints>
@@ -324,6 +309,21 @@
               <hideActionText value="false"/>
               <opaque value="true"/>
               <text value="⌫"/>
+            </properties>
+          </component>
+          <component id="3354f" class="javax.swing.JButton" binding="btn1">
+            <constraints>
+              <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties>
+              <background color="-13421773"/>
+              <borderPainted value="false"/>
+              <contentAreaFilled value="true"/>
+              <defaultCapable value="true"/>
+              <enabled value="true"/>
+              <font name="SansSerif" size="24"/>
+              <foreground color="-1"/>
+              <text value="1"/>
             </properties>
           </component>
         </children>

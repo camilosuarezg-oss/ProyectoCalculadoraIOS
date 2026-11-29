@@ -10,14 +10,14 @@ public class InterfazCalculadora {
     private JButton btnModo;
     private JButton btnBorrar;
     private JButton btnPorcentaje;
-    private JButton btnDivision;
+    private JButton btnDividir;
     private JButton btn9;
-    private JButton btnMultiplicacion;
+    private JButton btnMultiplicar;
     private JButton btn4;
     private JButton btn2;
     private JButton btn5;
     private JButton btn6;
-    private JButton btnMenos;
+    private JButton btnRestar;
     private JButton btn1;
     private JButton btn3;
     private JButton btnSigno;
@@ -26,8 +26,8 @@ public class InterfazCalculadora {
     private JButton btn0;
     private JButton btn7;
     private JButton btn8;
-    private JButton btnSuma;
-    private JButton btnLimpiar;
+    private JButton btnSumar;
+    private JButton btnAC;
     private JLabel lblFecha;
     private JLabel lblPantalla;
     private JPanel pnlBotones;
