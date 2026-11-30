@@ -3,7 +3,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
+import excepciones.EntradaInvalidaExcepcion;
+import jerarquia.Controlador;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -54,7 +55,7 @@ public class InterfazCalculadora {
 
 
     //Atributos
-    private CalculadoraControlador controlador;
+    private Controlador controlador;
 
     // Me dice en que modo esta la ventana. empieza en oscuro
     private boolean modoOscuro;
@@ -66,17 +67,18 @@ public class InterfazCalculadora {
 
 
     //Constructor
-    public VentanaCalculadora() {
-        controlador = new CalculadoraControlador();
+    public InterfazCalculadora() {
+        controlador = new Controlador();
         modoOscuro = true;
         botonesNumero = new ArrayList<JButton>();
         botonesFuncion = new ArrayList<JButton>();
         botonesOperacion = new ArrayList<JButton>();
 
         //Funciones (gris, claro)
-        concectarBoton(btnAC, botonesFuncion);
+        conectarBoton(btnAC, botonesFuncion);
         conectarBoton(btnSigno, botonesFuncion);
         conectarBoton(btnPorcentaje, botonesFuncion);
+        conectarBoton(btnBorrar, botonesFuncion);
 
         //Operaciones (naranja)
         conectarBoton(btnDividir, botonesOperacion);
@@ -137,7 +139,7 @@ public class InterfazCalculadora {
     private void presionarBoton(String texto) {
         try {
             if ("0123456789".contains(texto)) {
-                controlador.agregarDigito(texto);
+                controlador.agregarDigitos(texto);
             } else if (texto.equals(".")) {
                 controlador.agregarPunto();
             } else if (texto.equals("AC")) {
@@ -146,27 +148,28 @@ public class InterfazCalculadora {
                 controlador.cambiarSigno();
             } else if (texto.equals("%")) {
                 controlador.calcularPorcentaje();
+            } else if (texto.equals("⌫")) {
+                controlador.borrarDigito();
             } else if (texto.equals("=")) {
                 controlador.calcularResultado();
             } else {
-                controlador.elegirOperacion(texto)
+                controlador.elegirOperacion(texto);
             }
             actualizarPantalla();
 
         } catch (ArithmeticException e) {
             controlador.mostrarError();
             actualizarPantalla();
-            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "Error matematico", JOptionPane.ERROR_MESSAGE);\
+            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "Error matematico", JOptionPane.ERROR_MESSAGE);
 
         } catch (NumberFormatException e) {
             controlador.mostrarError();
             actualizarPantalla();
-            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "la pantalla no tiene un numero valido. Presiona AC para Empezar de nuevo", "Error de formato", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(pnlPrincipal, "la pantalla no tiene un numero valido. Presiona AC para Empezar de nuevo", "Error de formato", JOptionPane.WARNING_MESSAGE);
 
-        } catch (IOException e) {
+        } catch (EntradaInvalidaExcepcion e) {
             actualizarPantalla();
-            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "La operacion no se hizo,pero no se pudo guardar el historial", "Error al guardar", JOptionPane.ERROR_MESSAGE);
-
+            JOptionPane.showMessageDialog(pnlPrincipal, e.getMessage(), "Entrada invalida", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -174,7 +177,7 @@ public class InterfazCalculadora {
         ArrayList<String> lista = controlador.getHistorial();
         actualizarFecha();
         if (lista.isEmpty()) {
-            JOptionPane.showMessageDialog("Todavia no hay operaciones en el historial.", "Historial", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(pnlPrincipal, "Todavia no hay operaciones en el historial.", "Historial", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
 
@@ -182,7 +185,7 @@ public class InterfazCalculadora {
         String texto = "Ultimas operaciones (" + lista.size() + " en total):\n\n";
         for (
                 int i = inicio; i < lista.size(); i++) {
-            texto = texto + lista.get(i) + "\n\";
+            texto = texto + lista.get(i) + "\n";
         }
         JOptionPane.showMessageDialog(pnlPrincipal, texto, "Historial", JOptionPane.INFORMATION_MESSAGE);
 
@@ -191,7 +194,7 @@ public class InterfazCalculadora {
     private void cambiarModo () {
         modoOscuro = !modoOscuro;
         aplicarTema();
-        actualizarfecha();
+        actualizarFecha();
     }
 
     private void aplicarTema(){
@@ -207,14 +210,14 @@ public class InterfazCalculadora {
             fondoNumero = GRIS_OSCURO;
             textoNumero = BLANCO;
             fondoFuncion = GRIS_CLARO;
-            btnModo.setText("Modo claro");
+            btnModo.setText("claro");
         }else {
             fondo = FONDO_CLARO;
             texto = NEGRO;
             fondoNumero = BLANCO;
-            textoNumero = =NEGRO;
+            textoNumero = NEGRO;
             fondoFuncion = GRIS_MODO_CLARO;
-            btnModo.setText("Modo oscuro");
+            btnModo.setText("oscuro");
         }
 
         pnlPrincipal.setBackground(fondo);
@@ -243,12 +246,16 @@ public class InterfazCalculadora {
     }
     private void actualizarPantalla(){
         String texto=controlador.getTextoPantalla();
+        if(texto.length()>18){
+            texto =texto.substring(texto.length()-18);
+        }
         if(texto.length()>9){
             lblPantalla.setFont(FUENTE_PANTALLA_PEQUENA);
         }else{
             lblPantalla.setFont(FUENTE_PANTALLA);
         }
         lblPantalla.setText(texto);
+        actualizarFecha();
 
     }
 
@@ -262,17 +269,13 @@ public class InterfazCalculadora {
 
 
 
-
-
-
-    public InterfazCalculadora(){
+    private void actualizarFecha(){
         Date fecha=new Date();
-        System.out.println(fecha);
         SimpleDateFormat formato=new SimpleDateFormat("dd/MM/yyyy hh:mm a ");
         lblFecha.setText(formato.format(fecha));
-
-
     }
+
+
 
     public static void main(String[] args) {
         JFrame frameCalculadora=new JFrame("Calculadora");

@@ -39,7 +39,20 @@ public class Controlador {
     }
 
     public String getTextoPantalla() {
-        return textoPantalla;
+        if (operadores.isEmpty()) {
+            return textoPantalla;
+        }
+        String cuenta = "";
+        for (int i = 0; i < operadores.size(); i++) {
+            cuenta = cuenta + formatearNumero(numeros.get(i)) + " " + operadores.get(i) + " ";
+        }
+        if (!empezarNumeroNuevo) {
+            cuenta = cuenta + textoPantalla;
+        }
+        return cuenta;
+    }
+    public ArrayList<String> getHistorial() {
+        return new ArrayList<String>(historial);
     }
 
     public void mostrarError(){
@@ -143,6 +156,22 @@ public class Controlador {
 
         historial.add(registro);
         FileManager.escribirArchivo(archivoHistorial, historial);
+    }
+    public void borrarDigito() {
+        if (empezarNumeroNuevo) {
+            if (operadores.isEmpty()) {
+                return;
+            }
+            operadores.remove(operadores.size() - 1);
+            textoPantalla = formatearNumero(numeros.remove(numeros.size() - 1));
+            empezarNumeroNuevo = false;
+            return;
+        }
+        textoPantalla = textoPantalla.substring(0, textoPantalla.length() - 1);
+        if (textoPantalla.isEmpty() || textoPantalla.equals("-")) {
+            textoPantalla = "0";
+            empezarNumeroNuevo = true;
+        }
     }
 
     public void cambiarSigno(){
