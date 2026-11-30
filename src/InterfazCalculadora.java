@@ -9,7 +9,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 
-
 public class InterfazCalculadora {
     private JPanel pnlPrincipal;
     private JButton btnModo;
@@ -38,7 +37,6 @@ public class InterfazCalculadora {
     private JPanel pnlBotones;
     private JButton btnHistorial;
 
-
     //Colores
     private static final Color NARANJA = new Color(255, 149, 0);
     private static final Color BLANCO = new Color(255, 255, 255);
@@ -53,7 +51,6 @@ public class InterfazCalculadora {
     private static final Font FUENTE_PANTALLA = new Font("SansSerif", Font.PLAIN, 52);
     private static final Font FUENTE_PANTALLA_PEQUENA = new Font("SansSerif", Font.PLAIN, 32);
 
-
     //Atributos
     private Controlador controlador;
 
@@ -64,7 +61,6 @@ public class InterfazCalculadora {
     private ArrayList<JButton> botonesNumero;
     private ArrayList<JButton> botonesFuncion;
     private ArrayList<JButton> botonesOperacion;
-
 
     //Constructor
     public InterfazCalculadora() {
@@ -123,7 +119,6 @@ public class InterfazCalculadora {
         return pnlPrincipal;
     }
 
-
     private void conectarBoton(JButton boton, ArrayList<JButton> grupo) {
         final String texto = boton.getText();
         boton.addActionListener(new ActionListener() {
@@ -134,7 +129,6 @@ public class InterfazCalculadora {
         });
         grupo.add(boton);
     }
-
 
     private void presionarBoton(String texto) {
         try {
@@ -256,27 +250,13 @@ public class InterfazCalculadora {
         }
         lblPantalla.setText(texto);
         actualizarFecha();
-
     }
-
-
-
-
-
-
-
-
-
-
 
     private void actualizarFecha(){
         Date fecha=new Date();
         SimpleDateFormat formato=new SimpleDateFormat("dd/MM/yyyy hh:mm a ");
         lblFecha.setText(formato.format(fecha));
     }
-
-
-
     public static void main(String[] args) {
         JFrame frameCalculadora=new JFrame("Calculadora");
         frameCalculadora.setContentPane(new InterfazCalculadora ().pnlPrincipal);
@@ -284,8 +264,5 @@ public class InterfazCalculadora {
         frameCalculadora.setSize(350,500);
         frameCalculadora.setVisible(true);
     }
-
-    // Hola prueba
-
 
 }
