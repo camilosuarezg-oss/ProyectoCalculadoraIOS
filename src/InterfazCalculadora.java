@@ -218,13 +218,38 @@ public class InterfazCalculadora {
         }
 
         pnlPrincipal.setBackground(fondo);
-        pnlBarra.setBackground(fondo);
         pnlBotones.setBackground(fondo);
         lblFecha.setForeground(texto);
         lblPantalla.setForeground(texto);
+
         for(int i = 0; i< botonesNumero.size(); i++){
+            pintarBoton(botonesNumero.get(i), fondoNumero, textoNumero);
 
         }
+        for(int i=0; i<botonesFuncion .size(); i++){
+            pintarBoton(botonesFuncion.get(i), fondoFuncion, NEGRO);
+        }
+        for(int i=0; i<botonesOperacion.size(); i++){
+            pintarBoton(botonesOperacion.get(i), NARANJA,BLANCO);
+
+        }
+        pintarBoton(btnModo, fondoFuncion,NEGRO);
+    }
+
+    //
+    private void pintarBoton (JButton boton, Color fondo, Color letra){
+        boton.setBackground(fondo);
+        boton.setForeground(letra);
+    }
+    private void actualizarPantalla(){
+        String texto=controlador.getTextoPantalla();
+        if(texto.length()>9){
+            lblPantalla.setFont(FUENTE_PANTALLA_PEQUENA);
+        }else{
+            lblPantalla.setFont(FUENTE_PANTALLA);
+        }
+        lblPantalla.setText(texto);
+
     }
 
 
