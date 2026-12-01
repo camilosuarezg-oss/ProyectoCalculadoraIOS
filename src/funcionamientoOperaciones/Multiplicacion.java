@@ -6,6 +6,7 @@ public class Multiplicacion extends OperacionMatematica{
         super(num1,num2);
     }
 
+    //Sobreescribe el metodo abstracto y retorna la operacion
     @Override
 
     public double calcular(){
