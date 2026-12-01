@@ -51,6 +51,7 @@ public class Controlador {
         }
         return cuenta;
     }
+    //Devuelve una copia del historial para que nadie de afuera pueda modificar el hisotrial real
     public ArrayList<String> getHistorial() {
         return new ArrayList<String>(historial);
     }

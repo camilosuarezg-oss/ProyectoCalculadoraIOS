@@ -19,11 +19,13 @@ public class EntradaInvalidaExcepcion extends Exception {
     private String entradaRechazada;
 
 
+    //Constructor
     public EntradaInvalidaExcepcion(String message, String entradaRechazada) {
         super(message);
         this.entradaRechazada=entradaRechazada;
 
     }
+    //getter
     public String getEntradaRechazada() {
         return entradaRechazada;
     }
