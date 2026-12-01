@@ -63,9 +63,10 @@ public class Controlador {
         empezarNumeroNuevo=true;
 
     }
+    //se comprueba la EntradaInvalidaExcepcion: si llega algo que no es un digito o si el numero ya tiene 9 digitos.
     public void agregarDigitos(String digito) throws EntradaInvalidaExcepcion {
         if((digito==null || digito.length()!=1)|| !"0123456789".contains(digito)){
-            throw new EntradaInvalidaExcepcion("Solo se pueden ingresar digitos del 1 al 9",digito);
+            throw new EntradaInvalidaExcepcion("Solo se pueden ingresar digitos del 0 al 9",digito);
         }
         if(empezarNumeroNuevo||textoPantalla.equals("0")){
             textoPantalla=digito;
@@ -96,6 +97,10 @@ public class Controlador {
         textoPantalla=textoPantalla+".";
 
     }
+    /*
+    se capturan 2 excepciones las cuales son: EntradaInvalidaExcepcion si el simbolo fuera diferente a los de suma,resta,etc
+    y NumerFormatException: si la pantalla dice "error" (este sale de leerNumeroPantalla).
+     */
 
     public void elegirOperacion(String simbolo) throws EntradaInvalidaExcepcion {
 
@@ -110,6 +115,7 @@ public class Controlador {
             operadores.add(simbolo);
 
         }else{
+            //si ya habia un operador y no se escribio numero,solo cambio el operador.
             operadores.set(operadores.size()-1, simbolo);
         }
         textoPantalla=formatearNumero(calcularParaPantalla(simbolo));
