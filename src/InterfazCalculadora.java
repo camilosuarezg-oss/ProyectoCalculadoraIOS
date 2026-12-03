@@ -230,6 +230,9 @@ public class InterfazCalculadora {
             pintarBoton(botonesOperacion.get(i), NARANJA,BLANCO);
 
         }
+
+
+
         pintarBoton(btnModo, fondoFuncion,NEGRO);
     }
 
